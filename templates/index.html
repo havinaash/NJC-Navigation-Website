@@ -1,0 +1,21 @@
+
+{% extends 'layout.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<form action="/index" method="POST">
+<div>
+    <h2>Home</h2>
+</div>
+<div class="flex-row">
+  {% for data in my_list %}
+  <div class="flex-column">
+      <button type="submit" name="landmark" value="{{data[1]}}" class="link-button">{{data[1]}}</button>
+      <img src="static/images/{{data[2]}}" alt="Image missing. :/">
+      <p>{{data[3]}}</p>
+  </div>
+  {% endfor %}
+</div>
+</form>
+{% endblock %}

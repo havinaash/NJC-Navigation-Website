@@ -1,0 +1,15 @@
+{% extends 'layout.html' %}
+
+{% block title %}Add to Database{% endblock %}
+
+{% block content %}
+<div class="flex-column">
+    <h2>Landmark Searcher</h2>
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <form action="http://localhost:5000/search" method="POST">
+        <label for="find">Landmark you want to find:</label>
+        <input type="text" id="find" name="find" required>
+        <button type="submit">Search for a landmark</button>
+    </form>
+</div>
+{% endblock %}

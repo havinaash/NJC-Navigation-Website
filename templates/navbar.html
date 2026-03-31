@@ -1,0 +1,15 @@
+
+<div class="topnav">
+    <a class="active" href="/index">Home</a>
+    <a href="/">Main Menu</a>
+    <a href="/guide">Beginner's Guide</a>
+    {% if User == None %}
+    <a href="/login">Login</a>
+    <a href="/signup">Sign up</a>
+    {% else %}
+    <a href="/{{User}}_profile">Profile</a>
+    <a href="/edit">Contribute</a>
+    <a href="/logout">Logout</a>
+    {% endif %}
+    <a href="/search">Search</a>
+</div>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset="utf-8">
+    <title>LocationFinder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<form action = "http://localhost:5000/update" method = "post">
+</form>
+</body>
+</html>
+
+{% extends 'layout.html' %}
+
+{% block title %}Add Relations to Database{% endblock %}
+
+{% block content %}
+    {% if User != None %}
+    <div>
+        <h2>Add Relations to Database</h2>
+    </div>
+    <form action = "/add_relations" method = "post">
+    <p>Add an existing location that is next to the location you want to add:</p>
+    {% for data in loc_list %}
+    <p class="flex-column">
+    <input type = "radio" id = "landmark" name = "landmark" value="{{data[0]}}"/>
+    <label for="landmark">{{data[0]}}</label>
+    </p>
+    {% endfor %}
+    <p>Add the location that is near another location:</p>
+    {% for data in loc_list %}
+    <p class="flex-column">
+    <input type = "checkbox" id = "relations" name = "relations" value="{{data[0]}}"/>
+    <label for="relations">{{data[0]}}</label>
+    </p>
+    {% endfor %}
+    <p class="flex-column">
+        <p class="flex-row"><p>Is the nearby landmark located to its side, upstairs or downstairs?</p></p>
+        <p class="flex-row"><input type = "radio" id = "Side" name = "option" value = "side"/>
+        <label for="Side">Side</label></p>
+        <p class="flex-row"><input type = "radio" id = "Upstairs" name = "option" value = "upstairs"/>
+        <label for="Upstairs">Upstairs</label></p>
+        <p class="flex-row"><input type = "radio" id = "Downstairs" name = "option" value = "downstairs"/>
+        <label for="Downstairs">Downstairs</label></p>
+        <p><input type = "submit" value = "Submit" /></p>
+    <p><input type = "submit" value = "Submit" /></p>
+    </p>
+    </form>
+    {% else %}
+    <div>
+        <p>Cannot access this page as a guest. Please login.</p>
+    </div>
+    {% endif %}
+{% endblock %}

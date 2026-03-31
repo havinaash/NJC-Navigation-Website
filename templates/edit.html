@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}
+
+{% block title %}Edit Database{% endblock %}
+
+{% block content %}
+<form action = "/edit" method = "post">
+    {% if User != None %}
+    <div>
+        <h2>Database Editor</h2>
+    </div>
+    <p class="flex-column">
+        <p class="flex-row"><p>Add Landmarks, Add Relations or Remove Landmarks?</p> </a> 
+        <p class="flex-row"><input type = "radio" id = "add_landmarks" name = "option" value = "add_landmarks"/>
+        <label for="add_landmarks">Add Landmarks</label></p>
+        <p class="flex-row"><input type = "radio" id = "add_relations" name = "option" value = "add_relations"/>
+        <label for="add_relations">Add Relations</label></p>
+        <p class="flex-row"><input type = "radio" id = "remove" name = "option" value = "remove"/>
+        <label for="remove">Remove Landmarks</label></p>
+        <p><input type = "submit" value = "Submit" /></p>
+        </p>
+    {% else %}
+    <div>
+        <h2>Cannot access this page as a guest. Please login.</h2>
+    </div>
+    {% endif %}
+</form>
+{% endblock %}

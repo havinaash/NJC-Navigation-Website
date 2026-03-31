@@ -1,0 +1,26 @@
+
+{% extends 'layout.html' %}
+
+{% block title %}Add to Database{% endblock %}
+
+{% block content %}
+
+    {% if User != None %}
+    <form action = "/add_landmarks" method = "post">
+    <div>
+        <h2>Add Landmarks to Database</h2>
+    </div>
+    <p class="flex-column">
+      <p>Landmark you want to add: <input type = "text" name = "landmark" /></p>  
+      <p>URL of Image of Picture: <input type = "file" name = "image_url" /></p> 
+      <p>Brief description of landmark: <input type = "text" name = "description" /></p> 
+      <p>Level of landmark: <input type = "text" name = "level" /></p> 
+      <p><input type = "submit" value = "Submit" /></p>
+    </p>
+    </form>
+    {% else %}
+    <div>
+        <p>Cannot access this page as a guest. Please login.</p>
+    </div>
+    {% endif %}
+{% endblock %}

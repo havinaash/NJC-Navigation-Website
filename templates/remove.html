@@ -1,0 +1,27 @@
+
+{% extends 'layout.html' %}
+
+{% block title %}Add to Database{% endblock %}
+
+{% block content %}
+
+    {% if User != None %}
+    <div>
+        <h2>Remove from Database</h2>
+    </div>
+    <form action = "/remove" method = "post">
+    <p>Landmark to remove:</p>
+    {% for data in loc_list %}
+    <p class="flex-row"></p>
+    <input type = "checkbox" id = "landmark" name = "landmark" value="{{data[0]}}"/>
+    <label for="landmark">{{data[0]}}</label>
+    </p>
+    {% endfor %}
+    <p><input type = "submit" value = "Submit" /></p>
+    </form>
+    {% else %}
+    <div>
+        <p>Cannot access this page as a guest. Please login.</p>
+    </div>
+    {% endif %}
+{% endblock %}
